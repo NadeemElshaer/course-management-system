@@ -1,0 +1,42 @@
+body {
+    background-color: #f4f6f9;
+    color: #222;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+}
+
+.card-title a {
+    text-decoration: none;
+    color: #1a1a2e;
+}
+
+.badge-category {
+    background-color: #6c63ff;
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    border-radius: 20px;
+}
+
+.footer {
+    padding: 20px 0;
+    color: #888;
+    text-align: center;
+    margin-top: 40px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #6c63ff, #4834d4);
+    color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}

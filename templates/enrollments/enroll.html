@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}تسجيل في {{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="card p-4">
+    <h2>تسجيل في كورس: {{ course.title }}</h2>
+    <p class="text-muted">المحاضر: {{ course.instructor.name }}</p>
+
+    {% if already_enrolled %}
+        <div class="alert alert-warning">انت مسجل بالفعل في الكورس ده.</div>
+        <a href="{% url 'courses:course_detail' course.pk %}" class="btn btn-secondary">رجوع للكورس</a>
+    {% else %}
+        <form method="post">
+            {% csrf_token %}
+            <p>هل تريد التسجيل في هذا الكورس؟</p>
+            <button type="submit" class="btn btn-primary">تأكيد التسجيل</button>
+            <a href="{% url 'courses:course_detail' course.pk %}" class="btn btn-outline-secondary">إلغاء</a>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

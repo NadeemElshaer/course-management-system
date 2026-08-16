@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ instructor.name }}{% endblock %}
+
+{% block content %}
+<div class="card p-4 mb-4">
+    <h1>👤 {{ instructor.name }}</h1>
+    {% if instructor.bio %}<p class="text-muted">{{ instructor.bio }}</p>{% endif %}
+    {% if instructor.email %}<p>📧 {{ instructor.email }}</p>{% endif %}
+</div>
+
+<h3>الكورسات اللي بيدرّسها ({{ courses|length }})</h3>
+<div class="row">
+    {% for course in courses %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><a href="{% url 'courses:course_detail' course.pk %}">{{ course.title }}</a></h5>
+                    <p class="mb-1">🎓 عدد الطلاب المسجلين: {{ course.enrolled_count }}</p>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12"><div class="alert alert-info">المحاضر ده لسه معندوش كورسات.</div></div>
+    {% endfor %}
+</div>
+{% endblock %}

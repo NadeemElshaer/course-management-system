@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}All Courses{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>{% if search_mode %}Search Results{% elif selected_category %}Category: {{ selected_category.name }}{% else %}All Courses{% endif %}</h1>
+    <p class="mb-0">Explore available courses and enroll in what you like.</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="get" action="{% url 'courses:course_search' %}" class="d-flex">
+            <input type="text" name="q" class="form-control me-2" placeholder="Search by course title..." value="{{ query|default:'' }}">
+            <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+    </div>
+    <div class="col-md-6">
+        <form method="get" action="{% url 'courses:course_list' %}" class="d-flex">
+            <select name="category" class="form-select me-2" onchange="this.form.submit()">
+                <option value="">-- Filter by Category --</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if selected_category.id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+</div>
+
+{% if instructors %}
+<div class="mb-4">
+    <strong>Filter by Instructor: </strong>
+    {% for instructor in instructors %}
+        <a href="{% url 'courses:course_by_instructor' instructor.id %}" class="btn btn-sm btn-outline-secondary me-1 mb-1">{{ instructor.name }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="row">
+    {% for course in courses %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title"><a href="{% url 'courses:course_detail' course.pk %}">{{ course.title }}</a></h5>
+                    <p class="text-muted mb-1">👤 Instructor: {{ course.instructor.name }}</p>
+                    {% if course.category %}
+                        <span class="badge badge-category text-white mb-2">{{ course.category.name }}</span>
+                    {% endif %}
+                    <p class="mb-1">🎓 Enrolled Students: {{ course.enrolled_count }}</p>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                {% if search_mode %}
+                    No matching results{% if query %} for "{{ query }}"{% endif %}.
+                {% else %}
+                    No courses available at the moment.
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
